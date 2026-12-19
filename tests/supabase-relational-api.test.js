@@ -26,7 +26,7 @@ function loadModule(filename, globals, client, cache) {
   return module.exports;
 }
 
-function createApi() {
+function createApi({ databaseError = null } = {}) {
   const tables = {
     members: [{ id: '1', email: 'alice@example.invalid', alias: 'Alice',
       name: 'Alice', type: 'ADULT', roles: ['ADMIN'], active: true }],
@@ -53,10 +53,12 @@ function createApi() {
       order(key) { orders.push(key); return this; },
       range(start, end) { bounds = [start, end]; return this; },
       limit() { return this; },
+      abortSignal() { return this; },
       upsert(value) { operation = 'upsert'; values = value; return this; },
       update(value) { operation = 'update'; values = value; return this; },
       delete() { operation = 'delete'; return this; },
       async execute() {
+        if (databaseError) return { data: null, error: databaseError };
         let rows = tables[name].filter(row => filter.every(fn => fn(row)));
         if (orders.length) rows.sort((a, b) => {
           for (const key of orders) {
@@ -155,20 +157,50 @@ function createApi() {
   let handler;
   const context = {
     Deno: { env: { get: name => name }, serve: value => { handler = value; } },
-    crypto: webcrypto, Request, Response, URLSearchParams, TextEncoder, console, btoa,
+    crypto: webcrypto, Request, Response, URLSearchParams, TextEncoder, console, btoa, AbortSignal,
   };
   loadModule(resolve(apiDirectory, 'index.ts'), context, client, new Map());
   return {
     tables,
+    async publicRequest(action) {
+      return handler(new Request('https://example.invalid', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action }),
+      }));
+    },
     async request(action, body = {}, parameters = {}) {
       const request = new Request('https://example.invalid', {
         method: 'POST', headers: { Authorization: 'Bearer test', 'Content-Type': 'application/json' },
         body: JSON.stringify({ action, body, parameters }),
       });
+
       return (await handler(request)).json();
     },
   };
 }
+
+test('public health probes the database without exposing records and other actions remain protected', async () => {
+  const api = createApi();
+  api.tables.data_versions.push({ name: 'private-value', version: 123 });
+  const response = await api.publicRequest('health');
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get('Cache-Control'), 'no-store');
+  const body = await response.json();
+  assert.equal(body.result.database, 'healthy');
+  assert.ok(Number.isFinite(Date.parse(body.result.checkedAt)));
+  assert.doesNotMatch(JSON.stringify(body), /private-value/);
+  assert.equal((await api.publicRequest('members')).status, 401);
+});
+
+test('public health returns 503 for database failures without leaking diagnostics', async () => {
+  const api = createApi({ databaseError: new Error('private database diagnostic') });
+  const response = await api.publicRequest('health');
+  assert.equal(response.status, 503);
+  const body = await response.json();
+  assert.equal(body.success, false);
+  assert.equal(body.error, 'Database health check failed');
+  assert.doesNotMatch(JSON.stringify(body), /private database diagnostic/);
+});
 
 test('event renames retain the event UUID and its attendance uses member IDs', async () => {
   const api = createApi();

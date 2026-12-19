@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estat del servei · Bastoneres</title>
+  <style>
+    body { font: 1rem/1.6 system-ui, sans-serif; background: #f5f3ff; color: #242033; margin: 0; padding: 2rem 1rem; }
+    main { max-width: 36rem; margin: 3rem auto; padding: 2rem; background: white; border-radius: 1rem; box-shadow: 0 4px 24px #24203312; }
+    h1 { line-height: 1.2; }
+    #health-result { padding: 1rem; border-radius: .5rem; background: #f1f0f5; }
+    #health-result[data-state="healthy"] { background: #dcfce7; color: #14532d; }
+    #health-result[data-state="error"] { background: #fee2e2; color: #7f1d1d; }
+    button { font: inherit; background: #7c3aed; color: white; padding: .7rem 1rem; border: 0; border-radius: .5rem; cursor: pointer; }
+    button:disabled { opacity: .6; cursor: wait; }
+    a { color: #6d28d9; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Estat del servei</h1>
+    <p>Comprovació pública de la connexió amb la base de dades Supabase. No cal iniciar sessió.</p>
+    <p id="health-result" role="status" aria-live="polite">Pendent de comprovació.</p>
+    <p id="health-details"></p>
+    <button id="health-check" type="button">Torna a comprovar</button>
+    <p><a href="./">Torna a l'inici</a></p>
+  </main>
+  <script id="health-config" type="application/json">
+    {"url": {{ healthUrl | dump | replace("<", "\\u003c") | safe }}, "key": {{ healthKey | dump | replace("<", "\\u003c") | safe }}}
+  </script>
+  <script>
+    const config = JSON.parse(document.getElementById("health-config").textContent);
+    const button = document.getElementById("health-check");
+    const result = document.getElementById("health-result");
+    const details = document.getElementById("health-details");
+
+    async function checkHealth() {
+      if (button.disabled) return;
+      button.disabled = true;
+      result.dataset.state = "checking";
+      result.textContent = "Comprovant la connexió...";
+      details.textContent = "";
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 12000);
+      const start = performance.now();
+      try {
+        const response = await fetch(config.url, {
+          method: "POST",
+          cache: "no-store",
+          credentials: "omit",
+          headers: { "Content-Type": "application/json", apikey: config.key },
+          body: JSON.stringify({ action: "health" }),
+          signal: controller.signal,
+        });
+        const data = await response.json();
+        if (!response.ok || data.success !== true || data.result?.database !== "healthy") {
+          throw new Error("Database health check failed");
+        }
+        result.dataset.state = "healthy";
+        result.textContent = "Base de dades operativa";
+        details.textContent = `Última comprovació: ${new Date().toLocaleString("ca")} · ${Math.round(performance.now() - start)} ms`;
+      } catch (error) {
+        console.error("Health check failed:", error);
+        result.dataset.state = "error";
+        result.textContent = "No s'ha pogut verificar la connexió amb la base de dades.";
+        details.textContent = "El servei pot no estar disponible o pot haver-hi un problema de xarxa. Torna-ho a provar.";
+      } finally {
+        clearTimeout(timeout);
+        button.disabled = false;
+      }
+    }
+
+    button.addEventListener("click", checkHealth);
+    checkHealth();
+  </script>
+</body>
+</html>

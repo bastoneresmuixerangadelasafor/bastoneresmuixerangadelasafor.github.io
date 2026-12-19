@@ -1,6 +1,6 @@
 ---
 layout: base.njk
-permalink: new.html
+permalink: old.html
 development: false
 script_id: 1LpUQNut9as9drwzAZXvjNLmgMynqvyfjVQSPw_m4lPrBzNRUizCONWfv
 api_url: https://script.google.com/macros/s/AKfycby4wP5Rd_KGpW5FGWZR3dtc9uKVGkV5ipWXQdKhdSweKaJmpudV5_l2kuFbEJ78fKjnlg/exec
@@ -23,7 +23,7 @@ next_event: NEXT_EVENT
 next_training: NEXT_TRAINING
 user_creds: users_credentials
 user_session: users_session
-session_token: supabase_preview_session_token
+session_token: session_token
 data_versions: DATA_VERSIONS
 firebase_api_key: AIzaSyBxqQUnuIr7VmTIb31nWhjgQfadc0gwBkg
 firebase_auth_domain: muixeranga-bastoneres.firebaseapp.com
@@ -32,7 +32,7 @@ firebase_messaging_sender_id: 801589009119
 firebase_app_id: 1:801589009119:web:a989d8e66b0696f45e276a
 fcm_vapid_key: BLXic-fhHSXh69ntpasEXDRSCdrprqQgkRqGL2mJTn-IZXni-hId8bGbWPE33TNfEyPl8FJRH1Y8vBi_YVU6TUY
 push_tokens: PUSH_TOKENS
-api_backend: supabase
+api_backend: gas
 supabase_url: https://zrbmjygncffiozmbqhst.supabase.co
 supabase_anon_key: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpyYm1qeWduY2ZmaW96bWJxaHN0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTMzNzcwMTYsImV4cCI6MjEwODk1MzAxNn0.WWT-VewvayHbyOeTO9ZzV7y_fxw6nWuss5RaZrybiFY
 supabase_function_name: api

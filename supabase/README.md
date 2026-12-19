@@ -1,5 +1,11 @@
 # Supabase migration
 
+## Public service status
+
+`status.html` is a standalone public page that checks the production Supabase database on load and on manual refresh. Build it with `npm run build_status` (also included in production and development builds). It reads the public Supabase configuration from `.config/production.env`, regardless of the main site's GAS backend selection.
+
+Deploy the updated `api` Edge Function to enable the unauthenticated `health` action. It performs a bounded read of `data_versions`, returns HTTP 200 on success or 503 on database failure, and exposes no records or internal error details. The page shows failures, including network errors and timeouts, without needing a session. No database schema changes are required.
+
 The browser continues to use the existing `API` methods. Set `API_BACKEND=supabase` to route those actions to the `api` Edge Function; `API_BACKEND=gas` retains the current Google Apps Script implementation.
 
 The production configuration currently builds `index.html` with GAS. The separately configured `new.html` preview uses Supabase and a separate session token and API cache. The two pages still share an origin and service-worker scope, so this is not isolated staging. For Supabase email links to return to the preview, configure `WEBSITE_URL` and the Supabase Auth redirect allowlist for the preview URL; this setting also controls notification links.

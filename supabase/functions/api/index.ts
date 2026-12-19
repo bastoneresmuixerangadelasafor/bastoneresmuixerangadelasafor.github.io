@@ -19,13 +19,24 @@ const corsHeaders = {
 function respond(body: JsonRecord, status = 200) {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { ...corsHeaders, "Content-Type": "application/json" },
+    headers: { ...corsHeaders, "Content-Type": "application/json", "Cache-Control": "no-store" },
   });
 }
 
 async function dispatch(request: Request, input: JsonRecord) {
   const { action, method = "GET", body = {}, parameters = {} } = input;
   if (!action || typeof action !== "string") return failure("No action specified");
+  if (action === "health") {
+    try {
+      const { error } = await adminClient.from("data_versions").select("name").limit(1)
+        .abortSignal(AbortSignal.timeout(8000));
+      if (error) throw error;
+      return success({ database: "healthy", checkedAt: new Date().toISOString() });
+    } catch (error) {
+      console.error("Database health check failed:", error);
+      return failure("Database health check failed", 503);
+    }
+  }
   const authResult = await handleAuthAction(action, body);
   if (authResult) return authResult;
 
