@@ -1,0 +1,40 @@
+---
+layout: base.njk
+permalink: test.html
+development: false
+script_id: 1LpUQNut9as9drwzAZXvjNLmgMynqvyfjVQSPw_m4lPrBzNRUizCONWfv
+api_url: https://script.google.com/macros/s/AKfycby4wP5Rd_KGpW5FGWZR3dtc9uKVGkV5ipWXQdKhdSweKaJmpudV5_l2kuFbEJ78fKjnlg/exec
+embedded: false
+language_code: ca
+title: Bastoneres de la Safor
+company: Muixeranga de la Safor
+website_url: https://bastoneresmuixerangadelasafor.github.io
+members_spreadsheet_id: 1BP_epRRTwG7lDgWDb61qs4CDhHfDoZuWSSnLTBisuB4
+members_sheet_name: Membres
+events_spreadsheet_id: 1blwF8V49tz2YtwXpjD6Zl5nlGrtm3bTGqgkhI1NPtCk
+events_sheet_name: Llistat
+training_spreadsheet_id: 12zIHjHlOcMfpdembwGm7C60F0K9CjAIVS7ogNLJnKFA
+assistance_sheet_name: Assistencia
+positions_spreadsheet_id: 1On4jsBvr3oVan9WFhzgIcJPkxKq5Ph5wB8M6KNQpjrU
+member_cache: MEMBERS
+event_cache: EVENTS
+training_cache: TRAININGS
+next_event: NEXT_EVENT
+next_training: NEXT_TRAINING
+user_creds: users_credentials
+user_session: users_session
+session_token: test_supabase_session_token
+data_versions: DATA_VERSIONS
+firebase_api_key: AIzaSyBxqQUnuIr7VmTIb31nWhjgQfadc0gwBkg
+firebase_auth_domain: muixeranga-bastoneres.firebaseapp.com
+firebase_project_id: muixeranga-bastoneres
+firebase_messaging_sender_id: 801589009119
+firebase_app_id: 1:801589009119:web:a989d8e66b0696f45e276a
+fcm_vapid_key: BLXic-fhHSXh69ntpasEXDRSCdrprqQgkRqGL2mJTn-IZXni-hId8bGbWPE33TNfEyPl8FJRH1Y8vBi_YVU6TUY
+push_tokens: PUSH_TOKENS
+api_backend: supabase
+supabase_url: https://vpgquymsjinmvoezyvcq.supabase.co
+supabase_anon_key: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZwZ3F1eW1zamlubXZvZXp5dmNxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3MTM5NjMsImV4cCI6MjExMzI4OTk2M30.1CzH2Qz3jT9vynjI64ePuqW506eMC3Hq4OfTr9aCSw0
+supabase_function_name: api
+storage_namespace: test
+---

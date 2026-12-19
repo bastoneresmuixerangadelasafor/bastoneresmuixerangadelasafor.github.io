@@ -119,9 +119,10 @@ const CACHE = new (class CacheManager {
   }
 
   _storageKey(key) {
+    const namespace = typeof STORAGE_NAMESPACE !== "undefined" && STORAGE_NAMESPACE ? `${STORAGE_NAMESPACE}:` : "";
     return typeof API_BACKEND !== "undefined" && API_BACKEND === "supabase"
-      ? `supabase:${key}`
-      : key;
+      ? `supabase:${namespace}${key}`
+      : `${namespace}${key}`;
   }
 
   _read({ key } = {}) {

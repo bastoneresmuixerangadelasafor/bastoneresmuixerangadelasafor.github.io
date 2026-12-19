@@ -29,6 +29,7 @@ try {
   parsedEnvConfig.SUPABASE_URL = parsedEnvConfig.SUPABASE_URL || '';
   parsedEnvConfig.SUPABASE_ANON_KEY = parsedEnvConfig.SUPABASE_ANON_KEY || '';
   parsedEnvConfig.SUPABASE_FUNCTION_NAME = parsedEnvConfig.SUPABASE_FUNCTION_NAME || 'api';
+  parsedEnvConfig.STORAGE_NAMESPACE = parsedEnvConfig.STORAGE_NAMESPACE || '';
   const scriptId = parsedEnvConfig.SCRIPT_ID;
   if (!scriptId) {
     throw new Error(`SCRIPT_ID no definido en ${envConfigPath}`);

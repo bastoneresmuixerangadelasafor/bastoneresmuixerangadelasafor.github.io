@@ -1,6 +1,6 @@
 const NOTIFICATIONS = new (class PushNotifications {
   constructor() {
-    this._localTokenKey = 'push_token';
+    this._localTokenKey = typeof STORAGE_NAMESPACE !== 'undefined' && STORAGE_NAMESPACE ? `${STORAGE_NAMESPACE}:push_token` : 'push_token';
     this._onMessageRegistered = false;
   }
 
